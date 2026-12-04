@@ -16,7 +16,7 @@
 :root{color-scheme:dark;--slate:#1f5244;--slate2:#143a30;--slate3:#2f6e5c;--deep:#0b2019;
 --ivory:#fffcf5;--paper2:#f5ecdb;--champ:#ead9b6;--champ2:#d8c08f;--gold:#b8955a;--goldd:#957338;--ink:#1d3a32;--soft:#56685f}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;color:var(--ink);font:300 16px/1.65 Jost,system-ui,sans-serif;overflow-x:clip;
 background:radial-gradient(90% 60% at 50% 0%,#2d6a57 0%,transparent 60%),radial-gradient(80% 50% at 50% 100%,#1a4a3d 0%,transparent 70%),linear-gradient(var(--slate2),var(--deep));background-attachment:fixed;min-height:100vh}
 body.locked{overflow:hidden;height:100vh}
@@ -227,6 +227,25 @@ fieldset{border:0;margin:0 0 16px;padding:0}
 .hnames .script{font-size:clamp(30px,9vw,42px);line-height:1.05;color:var(--slate)}
 .hnames small{font-size:10.5px;letter-spacing:.16em;color:var(--goldd);font-weight:500;margin-bottom:4px}
 .hnames i{font-family:"Pinyon Script",cursive;font-style:normal;font-size:24px;line-height:1;color:var(--gold)}
+/* responsive hero card */
+.hero .arch{aspect-ratio:auto;container-type:inline-size;min-height:0}
+.hero .arch>svg{position:absolute;inset:auto;left:0;width:100%;height:auto}
+.hero .arch .atop{top:0}.hero .arch .abot{bottom:0}
+.hero .frame{position:absolute;inset:0;border-radius:50cqw 50cqw 6px 6px;background:linear-gradient(180deg,#fffdf7,#f3e8d3)}
+.hero .frame:before,.hero .frame:after{content:"";position:absolute;border:2px solid #c9a466;border-radius:46cqw 46cqw 3px 3px;inset:3.6cqw;opacity:.9}
+.hero .frame:after{border-width:1px;inset:5.6cqw;border-radius:44cqw 44cqw 2px 2px;opacity:.7}
+.hero .arch .txt{position:relative;inset:auto;padding:40cqw 8cqw 40cqw;min-height:190cqw}
+.hero .hbday{font-size:clamp(34px,12cqw,58px)}
+.hero .pre{font-size:clamp(14px,4cqw,18px)}
+.hero .hnames .script{font-size:clamp(28px,9.4cqw,44px)}
+.hero .hnames small{font-size:clamp(9.5px,2.9cqw,12px);letter-spacing:.12em;text-align:center}
+.hero .date b{font-size:clamp(36px,12cqw,52px)}
+.hero .date i{font-size:clamp(11px,3.4cqw,14px);min-width:0;padding:6px 2px}
+.hero .place{font-size:clamp(12.5px,3.7cqw,15px)}
+@media(max-width:700px){body{background-attachment:scroll}}
+body.locked{height:100vh;height:100dvh}
+#intro{min-height:100vh;min-height:100dvh}
+@media(max-width:360px){.book{padding-inline:10px}.hb{width:88px;height:160px}.count{gap:5px}.page{padding:50px 20px 44px}}
 /* closing + floating */
 .closing{padding:40px 10px 10px;text-align:center;color:var(--champ)}
 .closing .names{font-size:clamp(52px,15vw,66px);line-height:1}
@@ -307,29 +326,27 @@ fieldset{border:0;margin:0 0 16px;padding:0}
 <section class="page hero rv zoom" aria-label="Invitation">
 <svg class="hb l" viewBox="-60 -50 130 230" aria-hidden="true"><use href="#balloon" fill="url(#foilg)" transform="translate(0 30) scale(1.05) rotate(-8)"/><use href="#balloon" fill="#2f6e5c" transform="translate(38 70) scale(.8) rotate(6)"/><use href="#balloon" fill="#e8b4ab" transform="translate(-22 92) scale(.72) rotate(-14)"/></svg>
 <svg class="hb r" viewBox="-70 -50 130 230" aria-hidden="true"><use href="#balloon" fill="#ecd9b4" transform="translate(0 30) scale(1.05) rotate(8)"/><use href="#balloon" fill="url(#foilg)" transform="translate(-38 70) scale(.8) rotate(-6)"/><use href="#balloon" fill="#2f6e5c" transform="translate(22 92) scale(.72) rotate(14)"/></svg>
-<div class="arch" style="aspect-ratio:1/2">
-<svg viewBox="0 0 500 1000" preserveAspectRatio="none" aria-hidden="true">
-<path d="M10 990V250C10 118 118 10 250 10S490 118 490 250V990Z" fill="url(#paperg)"/>
-<path d="M28 974V254C28 132 128 30 250 30S472 132 472 254V974Z" fill="none" stroke="url(#foilg)" stroke-width="2"/>
-<path d="M38 964V256C38 140 134 40 250 40S462 140 462 256V964Z" fill="none" stroke="url(#foilg)" stroke-width=".8"/>
-<g fill="url(#foilg)"><use href="#star4" transform="translate(250 78) scale(1.6)"/><use href="#star4" transform="translate(214 96) scale(.8)"/><use href="#star4" transform="translate(286 96) scale(.8)"/></g>
+<div class="arch">
+<div class="frame" aria-hidden="true"></div>
+<svg class="atop" viewBox="0 0 500 240" aria-hidden="true"><g fill="url(#foilg)"><use href="#star4" transform="translate(250 78) scale(1.6)"/><use href="#star4" transform="translate(214 96) scale(.8)"/><use href="#star4" transform="translate(286 96) scale(.8)"/></g>
 <path d="M86 138Q250.0 190 414 138" fill="none" stroke="url(#foilg)" stroke-width="1.2"/><path d="M88.3 141.5L113.6 141.5L100.9 172.4Z" fill="url(#foilg)"/><path d="M118.1 149.2L143.4 149.2L130.7 180.1Z" fill="#2f6e5c"/><path d="M147.9 155.3L173.2 155.3L160.5 186.2Z" fill="#e8b4ab"/><path d="M177.7 159.6L203.0 159.6L190.4 190.5Z" fill="#ecd9b4"/><path d="M207.5 162.1L232.8 162.1L220.2 193.0Z" fill="url(#foilg)"/><path d="M237.3 163.0L262.6 163.0L250.0 193.9Z" fill="#2f6e5c"/><path d="M267.2 162.1L292.5 162.1L279.8 193.0Z" fill="#e8b4ab"/><path d="M297.0 159.6L322.3 159.6L309.6 190.5Z" fill="#ecd9b4"/><path d="M326.8 155.3L352.1 155.3L339.5 186.2Z" fill="url(#foilg)"/><path d="M356.6 149.2L381.9 149.2L369.3 180.1Z" fill="#2f6e5c"/><path d="M386.4 141.5L411.7 141.5L399.1 172.4Z" fill="#e8b4ab"/>
-<use href="#cake" transform="translate(250 928) scale(1.02)"/>
+</svg>
+<svg class="abot" viewBox="0 770 500 230" aria-hidden="true"><use href="#cake" transform="translate(250 928) scale(1.02)"/>
 <use href="#sprig" transform="translate(52 960) scale(.9)"/><use href="#sprig" transform="translate(448 960) scale(-.9 .9)"/>
 <g fill="url(#foilg)" opacity=".8"><use href="#star4" transform="translate(120 860) scale(.7)"/><use href="#star4" transform="translate(380 850) scale(.9)"/><use href="#star4" transform="translate(160 800)scale(.5)"/><use href="#star4" transform="translate(345 795) scale(.5)"/></g>
 </svg>
-<div class="txt" style="padding:39% 9% 33%">
+<div class="txt">
 <div class="hbday foil">Happy Birthday</div>
 <div class="pre">Join us as we celebrate</div>
 <div class="hnames">
-<span class="script">Conception</span><small>CONCEPTION M. PAGADUAN</small>
+<span class="script">Concepcion</span><small>CONCEPCION M. PAGADUAN</small>
 <i>&amp;</i>
 <span class="script">Saniata Amor</span><small>SANIATA AMOR Y. BATO</small>
 <i>&amp;</i>
 <span class="script">Claire</span><small>CLAIRE N. TANNAGAN</small>
 </div>
 <div class="date"><i>MONDAY</i><b>7</b><i>DEC 2026</i></div>
-<div class="place">six o'clock in the evening<br>RSIA, 4th Floor</div>
+<div class="place">Lunch at twelve noon<br>RSIA, 4th Floor</div>
 </div>
 </div>
 </section>
@@ -342,7 +359,7 @@ fieldset{border:0;margin:0 0 16px;padding:0}
 <div class="count" id="count">
 <div><b id="cd-d">–</b><span>days</span></div><div><b id="cd-h">–</b><span>hours</span></div><div><b id="cd-m">–</b><span>mins</span></div><div><b id="cd-s">–</b><span>secs</span></div>
 </div>
-<a class="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Joint%20Birthday%20Celebration&amp;dates=20261207T100000Z/20261207T150000Z&amp;location=RSIA%2C%204th%20Floor" target="_blank" rel="noopener">Save the date to your calendar</a>
+<a class="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Joint%20Birthday%20Celebration&amp;dates=20261207T040000Z/20261207T070000Z&amp;location=RSIA%2C%204th%20Floor" target="_blank" rel="noopener">Save the date to your calendar</a>
 </section>
 
 <section class="page rv">
@@ -351,7 +368,7 @@ fieldset{border:0;margin:0 0 16px;padding:0}
 <h2>Our birthday celebrants</h2>
 <svg class="divider draw" viewBox="0 0 200 24" style="--len:260"><use href="#divg"/></svg>
 <div class="cel">
-<div class="rv" style="--d:0.0s"><div class="arch2"><svg viewBox="0 0 150 190" aria-hidden="true"><circle cx="75" cy="72" r="40" fill="none" stroke="url(#foilg)" stroke-width="1"/><circle cx="75" cy="72" r="34" fill="none" stroke="url(#foilg)" stroke-width=".5"/><use href="#balloon" fill="url(#foilg)" transform="translate(26 150) scale(.42) rotate(-10)"/><use href="#balloon" fill="#e8b4ab" transform="translate(124 154) scale(.38) rotate(10)"/><use href="#cake" transform="translate(75 168) scale(.36)"/></svg><span class="ini foil" style="margin-top:-46px">CP</span></div><div class="first">Conception</div><p class="full">CONCEPTION M. PAGADUAN</p><p class="msg">A heart that has blessed us all.</p></div>
+<div class="rv" style="--d:0.0s"><div class="arch2"><svg viewBox="0 0 150 190" aria-hidden="true"><circle cx="75" cy="72" r="40" fill="none" stroke="url(#foilg)" stroke-width="1"/><circle cx="75" cy="72" r="34" fill="none" stroke="url(#foilg)" stroke-width=".5"/><use href="#balloon" fill="url(#foilg)" transform="translate(26 150) scale(.42) rotate(-10)"/><use href="#balloon" fill="#e8b4ab" transform="translate(124 154) scale(.38) rotate(10)"/><use href="#cake" transform="translate(75 168) scale(.36)"/></svg><span class="ini foil" style="margin-top:-46px">CP</span></div><div class="first">Concepcion</div><p class="full">CONCEPCION M. PAGADUAN</p><p class="msg">A heart that has blessed us all.</p></div>
 <div class="rv" style="--d:0.1s"><div class="arch2"><svg viewBox="0 0 150 190" aria-hidden="true"><circle cx="75" cy="72" r="40" fill="none" stroke="url(#foilg)" stroke-width="1"/><circle cx="75" cy="72" r="34" fill="none" stroke="url(#foilg)" stroke-width=".5"/><use href="#balloon" fill="url(#foilg)" transform="translate(26 150) scale(.42) rotate(-10)"/><use href="#balloon" fill="#e8b4ab" transform="translate(124 154) scale(.38) rotate(10)"/><use href="#cake" transform="translate(75 168) scale(.36)"/></svg><span class="ini foil" style="margin-top:-46px">SB</span></div><div class="first">Saniata Amor</div><p class="full">SANIATA AMOR Y. BATO</p><p class="msg">Grace and laughter in every season.</p></div>
 <div class="rv" style="--d:0.2s"><div class="arch2"><svg viewBox="0 0 150 190" aria-hidden="true"><circle cx="75" cy="72" r="40" fill="none" stroke="url(#foilg)" stroke-width="1"/><circle cx="75" cy="72" r="34" fill="none" stroke="url(#foilg)" stroke-width=".5"/><use href="#balloon" fill="url(#foilg)" transform="translate(26 150) scale(.42) rotate(-10)"/><use href="#balloon" fill="#e8b4ab" transform="translate(124 154) scale(.38) rotate(10)"/><use href="#cake" transform="translate(75 168) scale(.36)"/></svg><span class="ini foil" style="margin-top:-46px">CT</span></div><div class="first">Claire</div><p class="full">CLAIRE N. TANNAGAN</p><p class="msg">A light to everyone around her.</p></div>
 
@@ -377,7 +394,7 @@ fieldset{border:0;margin:0 0 16px;padding:0}
 <text x="222" y="49" font-family="Jost, sans-serif" font-size="11" fill="#957338" letter-spacing="1">4F</text>
 <use href="#balloon" fill="url(#foilg)" transform="translate(232 18) scale(.28) rotate(10)"/><use href="#balloon" fill="#e8b4ab" transform="translate(68 20) scale(.26) rotate(-10)"/>
 </svg>
-<p class="vt">Monday · 6:00 PM</p>
+<p class="vt">Monday · 12:00 NN · Lunch</p>
 <p>4th Floor, RSIA</p>
 <a class="btnline" href="https://www.google.com/maps/search/?api=1&amp;query=RSIA" target="_blank" rel="noopener">Get directions</a>
 </section>
@@ -420,9 +437,9 @@ fieldset{border:0;margin:0 0 16px;padding:0}
 <svg class="clus" viewBox="-90 -50 180 150" aria-hidden="true"><use href="#balloon" fill="#2f6e5c" transform="translate(-40 6) scale(.8) rotate(-14)"/><use href="#balloon" fill="#e8b4ab" transform="translate(40 8) scale(.8) rotate(14)"/><use href="#balloon" fill="url(#foilg)" transform="translate(0 -4) scale(.95)"/></svg>
 <svg class="divider draw" viewBox="0 0 200 24" style="--len:260"><use href="#divg"/></svg>
 <p style="margin-top:18px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px">Let's celebrate together!</p>
-<div class="script names foil" style="font-size:clamp(40px,12vw,52px)">Conception, Saniata Amor &amp; Claire</div>
+<div class="script names foil" style="font-size:clamp(40px,12vw,52px)">Concepcion, Saniata Amor &amp; Claire</div>
 <p>07 · 12 · 2026</p>
-<p class="note">Start time is sample content.</p>
+
 </footer>
 </main>
 
@@ -431,7 +448,7 @@ fieldset{border:0;margin:0 0 16px;padding:0}
 <script>
 {
 const $=id=>document.getElementById(id);
-const WEDDING=new Date("2026-12-07T18:00:00+08:00");
+const WEDDING=new Date("2026-12-07T12:00:00+08:00");
 const COUPLE_WA=""; // couple's WhatsApp number, international format, e.g. 6591234567
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
